@@ -618,6 +618,17 @@ footer{padding:28px 0 110px;background:var(--blue);color:rgba(255,255,255,.85);f
   .qz-p{padding-top:30px}
   .qz .qz-head h3{font-size:24px}
 }
+
+/* ================= v11: відео першого екрана на iPhone =================
+   Safari на iPhone часто не запускає відео з CSS filter, тому затемнення
+   зроблене окремим шаром поверх відео, а не фільтром. */
+.hv video{filter:none}
+.hv::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:rgba(0,0,0,.22)}
+.hv::after{z-index:2}
+@media(min-width:900px){
+  .hv video{filter:none}
+  .hv::before{background:rgba(0,0,0,.08)}
+}
 </style>
 </head>
 <body>
