@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Офлайн бізнес-семінар для підприємців у Празі 29 листопада 2026.">
-<title>Офлайн бізнес-семінар у Празі · 29 листопада</title>
-
+<title>Бізнес-семінар у Празі · 13 грудня</title>
+<meta name="description" content="Офлайн бізнес-семінар для власників бізнесу в Празі 13 грудня 2026.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Onest:wght@400;500;600&display=swap">
 <style>
 :root{
@@ -386,42 +385,201 @@ footer{padding:28px 0 110px;background:var(--blue);color:rgba(255,255,255,.85);f
   .ol-biz i{display:block}
 }
 </style>
+<style>
+/* ================= v7: чернетка нової структури ================= */
+/* великі заголовки не виходять за край на 360 px */
+.mega{font-size:clamp(36px,11vw,120px)}
+
+/* перший екран: факти */
+.hfacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hfacts li{padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);font-weight:600;font-size:14px;line-height:1.2}
+
+/* програма */
+.prog{display:grid;gap:12px;margin-top:36px}
+.prog li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:22px 20px;border-radius:22px;background:var(--white)}
+.prog time{font-family:var(--display);font-weight:600;font-size:17px;line-height:1.25;color:var(--blue);font-variant-numeric:tabular-nums}
+.prog b{display:block;font-family:var(--display);font-weight:600;font-size:18px;line-height:1.25}
+.prog small{display:block;margin-top:4px;font-weight:600;font-size:14px;color:var(--blue)}
+.prog p{margin-top:8px;color:var(--ink-dim);font-size:16.5px;line-height:1.45}
+.prog li.main{background:var(--blue);color:var(--white)}
+.prog li.main time,.prog li.main small{color:var(--white)}
+.prog li.main p{color:rgba(255,255,255,.9)}
+
+/* спікери */
+.ol-topic{margin-top:18px;padding:18px 20px;border-radius:20px;background:var(--blue);color:var(--white) !important;font-weight:600;font-size:17px;line-height:1.4}
+.ol-topic b{display:block;margin-bottom:4px;font-size:13.5px;color:rgba(255,255,255,.8)}
+.sp2{display:grid;gap:12px;margin-top:40px}
+.sp2 article{padding:26px 22px;border-radius:24px;background:var(--soft)}
+.sp2 h3{font-weight:600;font-size:22px}
+.sp2 .role{margin-top:8px;font-weight:600;color:var(--blue);font-size:16px;line-height:1.4}
+.sp2 p:not(.role){margin-top:16px;padding-top:14px;border-top:1.5px solid rgba(0,0,0,.12);color:var(--ink-dim);font-size:16.5px}
+.sp2 p b{display:block;margin-bottom:4px;font-size:13.5px;color:var(--blue)}
+
+/* цифри */
+.nums{display:grid;gap:12px;margin-top:36px}
+.nm{padding:26px 22px;border-radius:24px;background:#111216;border:1px solid rgba(255,255,255,.12)}
+.nm b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(44px,12vw,64px);line-height:.95;letter-spacing:-.03em;color:var(--blue-hi);white-space:nowrap}
+.nm span{display:block;margin-top:12px;font-weight:600;font-size:17px;line-height:1.35}
+.nm p{margin-top:14px;padding-top:14px;border-top:1.5px solid rgba(255,255,255,.16);color:var(--dim);font-size:16px}
+.nm.price{background:var(--blue);border-color:var(--blue)}
+.nm.price b{color:var(--white)}
+.nm.price p{color:rgba(255,255,255,.92);border-color:rgba(255,255,255,.3);font-size:17px}
+
+/* знижки у вікні бронювання */
+.tiers{display:grid;gap:6px;margin-top:16px}
+.tiers li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 16px;border-radius:14px;background:var(--soft);font-size:15px;color:var(--ink-dim);transition:background .2s,color .2s}
+.tiers li i{font-style:normal;font-weight:600;color:var(--blue);margin-left:4px}
+.tiers li b{font-family:var(--display);font-weight:600;font-size:15px;white-space:nowrap;color:var(--black)}
+.tiers li span{min-width:0}
+.tiers li.on{background:var(--blue);color:var(--white)}
+.tiers li.on i,.tiers li.on b{color:var(--white)}
+.tiers small{font-size:12.5px;opacity:.8}
+.nudge{min-height:1.4em;margin-top:10px;font-size:14.5px;font-weight:600;color:var(--blue)}
+.sum b{display:flex;align-items:baseline;gap:10px}
+.sum s{font-family:var(--body);font-weight:500;font-size:16px;color:var(--ink-dim)}
+.sum s:empty{display:none}
+.save{min-height:1.3em;margin-top:6px;text-align:right;font-size:14.5px;font-weight:600;color:#0a8a3a}
+
+/* другий спікер */
+.ol-2{margin-top:56px;padding-top:40px;border-top:1.5px solid rgba(0,0,0,.12)}
+.ol-2 .ol-ph img{object-position:50% 30%}
+@media(min-width:900px){.ol-2{margin-top:96px;padding-top:72px}}
+
+/* кейси спікера */
+.kz{margin-top:18px}
+.kz > b{display:block;font-size:13.5px;font-weight:600;color:var(--blue)}
+.kz ul{display:grid;gap:8px;margin-top:10px}
+.kz li{position:relative;padding:14px 16px 14px 44px;border-radius:16px;background:var(--soft);font-weight:600;font-size:16px;line-height:1.35;color:var(--black)}
+.kz li::before{content:"↗";position:absolute;left:16px;top:14px;color:var(--blue);font-weight:600}
+.sp2 .kz{margin-top:16px;padding-top:14px;border-top:1.5px solid rgba(0,0,0,.12)}
+.sp2 .kz li{background:var(--white)}
+
+/* що вирішили спікери */
+.solved{display:grid;gap:12px;margin-top:36px}
+.sv{padding:26px 22px;border-radius:24px;background:#111216;border:1px solid rgba(255,255,255,.12)}
+.sv-who{display:block;font-weight:600;font-size:14px;color:var(--blue-hi)}
+.sv h3{margin-top:12px;font-weight:600;font-size:clamp(21px,5.6vw,28px);line-height:1.18}
+.sv p{margin-top:18px;padding-top:16px;border-top:1.5px solid rgba(255,255,255,.16);color:var(--dim);font-size:16.5px;line-height:1.5}
+.sv p b{display:block;margin-bottom:6px;font-size:13.5px;color:var(--blue-hi)}
+
+/* розбір */
+.cases{display:grid;gap:14px;margin-top:36px}
+.cs{border-radius:26px;background:var(--soft);padding:8px}
+.cs > div{padding:18px 16px}
+.cs > div + div{border-top:1.5px solid rgba(0,0,0,.1)}
+.cs b{display:block;margin-bottom:6px;font-size:13.5px;font-weight:600;color:var(--blue)}
+.cs p{font-size:16.5px;line-height:1.5}
+.cs > div:first-child p{font-family:var(--display);font-weight:600;font-size:clamp(18px,4.6vw,22px);line-height:1.3}
+.cs > div:last-child{background:var(--blue);color:var(--white);border-radius:20px;border-top:0}
+.cs > div:last-child b{color:rgba(255,255,255,.85)}
+
+/* кому не варто, відгуки */
+.nf-h{margin-top:clamp(72px,9vw,120px);font-weight:600;font-size:clamp(26px,3.2vw,42px);line-height:1.1}
+.nf-h em{font-style:normal;color:var(--blue-hi)}
+.light .nf-h em,.soft .nf-h em{color:var(--blue)}
+.nf{display:grid;gap:10px;margin-top:22px}
+.nf li{position:relative;padding:18px 20px 18px 56px;border-radius:20px;background:#111216;border:1px solid rgba(255,255,255,.12);font-size:16.5px;line-height:1.45}
+.nf li::before{content:"×";position:absolute;left:20px;top:14px;font-family:var(--display);font-weight:600;font-size:24px;line-height:1;color:var(--blue-hi)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px}
+.stats div{padding:16px 12px;border-radius:20px;background:var(--white);min-width:0}
+.stats b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(20px,5.8vw,54px);line-height:1;letter-spacing:-.03em;color:var(--blue);white-space:nowrap}
+.stats span{display:block;margin-top:8px;font-size:14px;line-height:1.3;color:var(--ink-dim)}
+.revs{display:grid;gap:12px;margin-top:22px}
+.rev{margin:0;padding:24px 22px;border-radius:24px;background:var(--white)}
+.rev blockquote{font-family:var(--display);font-weight:600;font-size:clamp(18px,4.6vw,21px);line-height:1.35}
+.rev blockquote::before{content:"«"}
+.rev blockquote::after{content:"»"}
+.rev figcaption{margin-top:16px;font-size:15px;color:var(--ink-dim)}
+
+/* питання */
+.faq{margin-top:36px;border-top:1.5px solid rgba(0,0,0,.12)}
+.faq details{border-bottom:1.5px solid rgba(0,0,0,.12)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-family:var(--display);font-weight:600;font-size:clamp(18px,4.6vw,24px);line-height:1.25}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--blue);font-family:var(--body);font-size:22px;transition:transform .25s,background .25s,color .25s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--blue);color:var(--white)}
+.faq summary:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.faq details p{padding:0 0 22px;color:var(--ink-dim);max-width:36em}
+.ask{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px;padding:22px;border-radius:24px;background:var(--black);color:var(--white)}
+.ask p{flex:1 1 15em;min-width:0;font-weight:500}
+.book dd{min-width:0}
+
+@media(min-width:900px){
+  .hfacts{margin-top:24px}
+  .hfacts li{font-size:15px;padding:9px 16px}
+  .prog-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:72px;align-items:start}
+  .prog-wrap > div:first-child{position:sticky;top:110px}
+  .prog-wrap .mega{font-size:clamp(40px,5.6vw,78px)}
+  .prog{margin-top:0;gap:14px}
+  .prog li{grid-template-columns:90px minmax(0,1fr);gap:24px;padding:28px 30px;border-radius:26px}
+  .prog time{font-size:20px}
+  .prog b{font-size:21px}
+  .prog p{font-size:17px}
+  .sp2{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:56px}
+  .sp2 article{padding:34px 32px}
+  .sp2 h3{font-size:26px}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:56px}
+  .nm{padding:34px 32px}
+  .nm.price{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:48px}
+  .nm.price p{margin:0;padding:0 0 0 48px;border-top:0;border-left:1.5px solid rgba(255,255,255,.3);font-size:20px;max-width:30em}
+  .solved{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:56px}
+  .sv{padding:34px 32px}
+  .cases{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:56px}
+  .cs > div{padding:22px 24px}
+  .nf{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px}
+  .nf li{padding:24px 26px 24px 62px;font-size:17px}
+  .nf li::before{top:20px;left:24px}
+  .stats{gap:18px;margin-top:48px}
+  .stats div{padding:28px 30px}
+  .stats span{font-size:16px}
+  .revs{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+  .rev{padding:32px 30px}
+  .faq{max-width:900px;margin-top:56px}
+  .faq summary{padding:26px 0}
+  .ask{max-width:900px;padding:26px 30px}
+}
+
+</style>
 </head>
 <body>
-
 
 <header class="hero">
   <div class="hv"><video id="hv" muted loop playsinline autoplay preload="auto" poster="img/ev-hero.jpg" src="img/ev-v-hero.mp4" aria-label="Учасники минулого семінару разом"></video></div>
   <div class="hero-in wrap">
-    <div class="date fit" aria-hidden="true">29.11</div>
+    <div class="date fit" aria-hidden="true">13.12</div>
     <h1><span class="fit">Офлайн</span><span class="fit">бізнес-семінар</span></h1>
-    <p class="lead">У Празі діючі підприємці показують, що зараз працює в їхніх компаніях, розбирають питання про ваш бізнес і знайомлять вас з іншими власниками.</p>
-    <div class="glass"><div><small>Прага</small><b>1000 Kč</b></div><button class="btn btn-blue" type="button" data-book>Забронювати місце <span class="arr">↗</span></button></div>
+    <p class="lead">Зустріч власників бізнесу в Празі, де підприємці показують на цифрах, що зараз працює в їхніх компаніях, розбирають ваші задачі разом із залом і знайомлять вас з іншими власниками.</p>
+    <div class="glass"><div><b>1000 Kč</b></div><button class="btn btn-blue" type="button" data-book>Забронювати місце <span class="arr">↗</span></button></div>
   </div>
 </header>
 
 <main>
 <section class="sec light">
   <div class="wrap">
-    <h2 class="mega rv">З чим сюди <em>приходять</em></h2>
+    <h2 class="mega rv">Знайома <em>ситуація?</em></h2>
     <ol class="pains">
-        <li class="pn rv"><i class="pn-bar"></i><span class="n">01</span><h3>Хочу відкрити свою справу в Чехії, але не знаю, з чого почати</h3><p><b>На семінарі</b>У залі сидять люди, які вже її відкрили, і в них можна прямо спитати, як вони починали і скільки це коштувало.</p></li>
-        <li class="pn rv"><i class="pn-bar"></i><span class="n">02</span><h3>Конкуренти пробують нове, а я не розумію, що з цього справді працює</h3><p><b>На семінарі</b>Спікери показують, що впровадили у власних компаніях і що з цього принесло гроші, а що виявилось марною витратою.</p></li>
-        <li class="pn rv"><i class="pn-bar"></i><span class="n">03</span><h3>Усі рішення приймаю сам, і порадитись про них немає з ким</h3><p><b>На семінарі</b>Можна підняти руку, розповісти про свою ситуацію і розібрати її разом зі спікером і залом.</p></li>
-        <li class="pn rv"><i class="pn-bar"></i><span class="n">04</span><h3>Боюсь вкласти гроші і зробити помилку, якої можна було уникнути</h3><p><b>На семінарі</b>Підприємці чесно розповідають про помилки, які обійшлися їм дорого, щоб ви не платили за них удруге.</p></li>
-        <li class="pn rv"><i class="pn-bar"></i><span class="n">05</span><h3>Мені бракує знайомств серед підприємців у Празі</h3><p><b>На семінарі</b>Після виступів увесь зал знайомиться між собою, і саме за цим сюди приходить більшість учасників.</p></li>
+        <li class="pn rv"><i class="pn-bar"></i><span class="n">01</span><h3>Варто мені випасти на тиждень, і продажі просідають, бо все тримається на мені</h3><p><b>На семінарі</b>Власники розповідають, як передали продажі команді і що робили, коли перший менеджер не впорався.</p></li>
+        <li class="pn rv"><i class="pn-bar"></i><span class="n">02</span><h3>Наймаю людей, а через два-три місяці вони йдуть, і все починається спочатку</h3><p><b>На семінарі</b>Спікери показують, як шукають, навчають і утримують людей у Чехії, де хороших працівників переманюють постійно.</p></li>
+        <li class="pn rv"><i class="pn-bar"></i><span class="n">03</span><h3>Заявки з реклами йдуть, а продажів із них майже немає</h3><p><b>На семінарі</b>Розбираємо, де губляться клієнти між заявкою і оплатою і що перевірити, перш ніж міняти рекламу чи підрядника.</p></li>
+        <li class="pn rv"><i class="pn-bar"></i><span class="n">04</span><h3>Виручка росте, а грошей на рахунку більше не стає</h3><p><b>На семінарі</b>Підприємці показують, які витрати з'їдали їм прибуток і як вони навели порядок у фінансах компанії.</p></li>
+        <li class="pn rv"><i class="pn-bar"></i><span class="n">05</span><h3>Хочу відкрити другу точку чи новий напрям, але боюсь, що він потягне на дно перший</h3><p><b>На семінарі</b>Олег розповідає, як відкривав CENTER у Кракові, поки зал у Празі продовжував працювати, і що при цьому пішло не за планом.</p></li>
       </ol>
   </div>
 </section>
 
-<section class="sec">
-  <div class="wrap">
-    <h2 class="mega rv">Що буде <em>на семінарі</em></h2>
-    <div class="what">
-      <article class="vc rv"><video data-loop muted loop playsinline preload="none" poster="img/ev-sp2.jpg" src="img/c-sp2.mp4" aria-label="Спікер виступає перед учасниками"></video><div class="vc-in"><span class="n">01</span><h3>Виступи діючих підприємців</h3><p>Реальні кейси з їхніх компаній: які рішення дали результат, які помилки обійшлися дорого і що вони змінюють у бізнесі вже сьогодні.</p></div></article>
-      <article class="vc rv"><video data-loop muted loop playsinline preload="none" poster="img/ev-x2.jpg" src="img/c-ask.mp4" aria-label="Учасник ставить питання спікеру"></video><div class="vc-in"><span class="n">02</span><h3>Питання про ваш бізнес</h3><p>Ви розповідаєте про свою ситуацію і чуєте, що на вашому місці зробили б люди, які вже проходили через схоже.</p></div></article>
-      <article class="vc rv"><video data-loop muted loop playsinline preload="none" poster="img/ev-net2.jpg" src="img/c-net2.mp4" aria-label="Учасники знайомляться після виступів"></video><div class="vc-in"><span class="n">03</span><h3>Нетворкінг</h3><p>Знайомитесь з іншими учасниками, дивитесь, хто чим займається, обмінюєтесь контактами і знаходите партнерів та клієнтів.</p><span class="tag">Головна частина семінару</span></div></article>
+<section class="sec soft">
+  <div class="wrap prog-wrap">
+    <div>
+      <h2 class="mega rv">Програма <em>вечора</em></h2>
+      <p class="sub rv">Кожна частина вечора має свій час, тому виступи не з'їдають нетворкінг, а питання із залу не переносяться на потім.</p>
     </div>
+    <ol class="prog">
+      <li class="rv"><time>16:30</time><div><b>Реєстрація і кава</b><p>Збираємось, п'ємо каву і знайомимось із сусідами ще до початку.</p></div></li>
+      <li class="rv"><time>17:00</time><div><b>Олег Гладун</b><small>40 хвилин</small><p>Як Aurum Agency отримує понад 1000 заявок на місяць і на яких етапах найму агенція втрачала найбільше грошей.</p></div></li>
+      <li class="rv"><time>17:40</time><div><b>Максим Варибрус</b><small>40 хвилин</small><p>Базовий маркетинг для підприємців на 2027 рік.</p></div></li>
+      <li class="rv"><time>18:20</time><div><b>Питання до спікерів</b><small>30 хвилин</small><p>Кілька учасників коротко описують свою ситуацію, а спікери разом із залом розбирають, з чого почати.</p></div></li>
+      <li class="rv main"><time>18:50</time><div><b>Нетворкінг і фуршет</b><small>до 20:00</small><p>Знайомства за столами, розсадженими за нішами, обмін контактами і продовження розмов зі спікерами.</p></div></li>
+    </ol>
   </div>
 </section>
 
@@ -429,11 +587,17 @@ footer{padding:28px 0 110px;background:var(--blue);color:rgba(255,255,255,.85);f
   <div class="wrap">
     <h2 class="mega rv">Хто <em>виступає</em></h2>
     <div class="ol">
-      <figure class="ol-ph rv"><img src="img/speaker.jpg" alt="Олег Гладун виступає перед залом" loading="lazy" width="762" height="1001"></figure>
+      <figure class="ol-ph rv"><img src="img/speaker.jpg" alt="Олег Гладун на сцені" width="762" height="1001" loading="lazy"></figure>
       <div class="ol-tx rv">
         <h3>Олег Гладун</h3>
         <p class="role">Підприємець із Праги, будує компанії з 2017 року</p>
         <p>На семінарі розбирає власні бізнеси на цифрах: як влаштовані продажі, маркетинг і команда в компаніях, якими він керує сьогодні.</p>
+        <p class="ol-topic"><b>Тема виступу</b>Як Aurum Agency отримує понад 1000 заявок на місяць і на яких етапах найму агенція втрачала найбільше грошей.</p>
+        <div class="kz"><b>Кейси, які розбирає</b><ul>
+          <li>Як вирости з нуля до 450+ працівників без стартового капіталу</li>
+          <li>Як вийти з операційки і передати компанію найманому керівнику</li>
+          <li>Як відкрити другий зал у Кракові, поки перший працює в Празі</li>
+        </ul></div>
         <ul class="ol-biz">
           <li><a href="https://www.instagram.com/aurum_agency_spol/" target="_blank" rel="noopener"><img src="img/aurum-logo.jpg" alt="" width="48" height="48"><span><b>Aurum Agency</b><small>Агенція праці в Чехії, 450+ працівників</small></span><i>↗</i></a></li>
           <li><a href="https://www.instagram.com/center.praha/" target="_blank" rel="noopener"><img src="img/center-logo.png" alt="" width="48" height="48"><span><b>CENTER</b><small>Мережа залів єдиноборств у Празі та Кракові</small></span><i>↗</i></a></li>
@@ -441,8 +605,15 @@ footer{padding:28px 0 110px;background:var(--blue);color:rgba(255,255,255,.85);f
         </ul>
       </div>
     </div>
-    <h3 class="ol-h rv">Діючі підприємці з різних сфер</h3>
-    <p class="ol-sub rv">Власники бізнесів, які працюють у Чехії просто зараз і показують, що відбувається в їхніх компаніях зсередини.</p>
+    <div class="ol ol-2">
+      <figure class="ol-ph rv"><img src="img/sp-maksym.jpg" alt="Максим Варибрус" width="640" height="640" loading="lazy"></figure>
+      <div class="ol-tx rv">
+        <h3>Максим Варибрус</h3>
+        <p class="role">CEO компаній з оборотом $10 млн+ на рік</p>
+        <p>10 років у стратегічному маркетингу.</p>
+        <p class="ol-topic"><b>Тема виступу</b>Базовий маркетинг для підприємців на 2027 рік.</p>
+      </div>
+    </div>
     <div class="strip sp-strip">
       <figure><video data-loop muted loop playsinline preload="none" poster="img/p-sp.jpg" src="img/c-sp1.mp4" aria-label="Запрошений спікер виступає"></video></figure>
       <figure><video data-loop muted loop playsinline preload="none" poster="img/p-talk2.jpg" src="img/c-talk2.mp4" aria-label="Спікери перед залом"></video></figure>
@@ -452,27 +623,25 @@ footer{padding:28px 0 110px;background:var(--blue);color:rgba(255,255,255,.85);f
   </div>
 </section>
 
-<section class="sec soft">
-  <div class="wrap flow-wrap">
-    <div><h2 class="mega rv">Три <em>години</em></h2><p class="sub rv">Формат камерний, тому до спікерів можна підійти особисто, а з кожним у залі встигнути поговорити.</p></div>
-    <ol class="flow2" id="flow2"><i class="fl-fill" aria-hidden="true"></i>
-      <li class="rv"><span class="k">1</span><b>Збираємось і знайомимось</b><p>Учасники займають місця і знайомляться із сусідами ще до початку.</p></li>
-      <li class="rv"><span class="k">2</span><b>Виступи спікерів</b><p>Кожен розбирає свою тему на прикладі власної компанії.</p></li>
-      <li class="rv"><span class="k">3</span><b>Питання із залу</b><p>Можна розібрати власну проблему разом зі спікером.</p></li>
-      <li class="rv"><span class="k">4</span><b>Нетворкінг</b><p>Вільне спілкування, заради якого сюди приходить більшість учасників.</p></li>
-    </ol>
-  </div>
-</section>
-
 <section class="sec">
   <div class="wrap">
     <h2 class="mega rv">Для <em>кого</em></h2>
     <div class="who">
-      <article class="vc rv"><video data-loop muted loop playsinline preload="none" poster="img/ev-aud4.jpg" src="img/c-aud5.mp4"></video><div class="vc-in"><h3>Хочете почати</h3><p>Плануєте власну справу в Чехії і хочете розпитати тих, хто її вже відкрив, про старт, перші гроші та помилки.</p></div></article>
-      <article class="vc rv"><video data-loop muted loop playsinline preload="none" poster="img/ev-aud2.jpg" src="img/c-aud2.mp4"></video><div class="vc-in"><h3>Вже маєте бізнес</h3><p>Хочете вивести компанію на новий рівень і отримати свіжий погляд на свої задачі від інших власників.</p></div></article>
-      <article class="vc rv"><video data-loop muted loop playsinline preload="none" poster="img/ev-net5.jpg" src="img/c-net4.mp4"></video><div class="vc-in"><h3>Шукаєте своє оточення</h3><p>Вам бракує людей, з якими можна чесно говорити про бізнес, і ви хочете знайти їх у Празі.</p></div></article>
+      <article class="vc rv"><video data-loop muted loop playsinline preload="none" poster="img/ev-aud4.jpg" src="img/c-aud5.mp4"></video><div class="vc-in"><h3>Ведете бізнес у Чехії</h3><p>Ваша компанія вже заробляє, і ви хочете побачити, як влаштовані продажі, маркетинг і команда в тих, хто виріс більше.</p></div></article>
+      <article class="vc rv"><video data-loop muted loop playsinline preload="none" poster="img/ev-aud2.jpg" src="img/c-aud2.mp4"></video><div class="vc-in"><h3>Бізнес тримається на вас</h3><p>Усі рішення замкнені на вас, і ви шукаєте свіжий погляд від власників, які вже вийшли з такої ситуації.</p></div></article>
+      <article class="vc rv"><video data-loop muted loop playsinline preload="none" poster="img/ev-net5.jpg" src="img/c-net4.mp4"></video><div class="vc-in"><h3>Шукаєте своє оточення</h3><p>Вам бракує власників бізнесу, з якими можна чесно говорити про справи, і ви хочете знайти їх у Празі.</p></div></article>
     </div>
-    <h2 class="mega rv" style="margin-top:clamp(84px,11vw,150px)">Як це <em>виглядає</em></h2>
+  </div>
+</section>
+
+<section class="sec soft">
+  <div class="wrap">
+    <h2 class="mega rv">Як це <em>виглядає</em></h2>
+    <div class="stats">
+      <div class="rv"><b>6</b><span>зустрічей уже пройшло</span></div>
+      <div class="rv"><b>500+</b><span>учасників за весь час</span></div>
+      <div class="rv"><b>100</b><span>місць цього разу</span></div>
+    </div>
     <div class="strip">
       <figure><video data-loop muted loop playsinline preload="none" poster="img/ev-hero.jpg" src="img/ev-v-hero.mp4" aria-label="Учасники семінару разом"></video></figure>
       <figure><video data-loop muted loop playsinline preload="none" poster="img/p-oleh.jpg" src="img/c-oleh.mp4" aria-label="Олег Гладун виступає"></video></figure>
@@ -484,19 +653,34 @@ footer{padding:28px 0 110px;background:var(--blue);color:rgba(255,255,255,.85);f
   </div>
 </section>
 
+<section class="sec light">
+  <div class="wrap">
+    <h2 class="mega rv">Часті <em>питання</em></h2>
+    <div class="faq">
+      <details class="rv"><summary>Де саме проходить семінар?</summary><p>Семінар проходить у Празі, а точну адресу і як знайти вхід ми надсилаємо всім, хто оплатив участь.</p></details>
+      <details class="rv"><summary>Скільки людей буде в залі?</summary><p>До 100 учасників, тому кількість місць обмежена, і після того як їх розберуть, бронювання закривається.</p></details>
+      <details class="rv"><summary>Що входить у вартість?</summary><p>Участь у всіх частинах вечора, кава і фуршет під час нетворкінгу.</p></details>
+      <details class="rv"><summary>Якою мовою проходить семінар?</summary><p>Українською.</p></details>
+    </div>
+  </div>
+</section>
+
 <section class="sec book" id="book">
   <div class="wrap">
-    <div class="date fit rv" aria-hidden="true">29.11</div>
+    <div class="date fit rv" aria-hidden="true">13.12</div>
     <div class="grid">
-      <div class="rv"><h2>Забронюйте місце на семінар у Празі</h2><p class="t">За три години ви почуєте, як зараз працюють чужі компанії, поставите питання про свою і познайомитесь із підприємцями, які будують бізнес у Чехії.</p></div>
+      <div class="rv"><h2>Забронюйте місце</h2><p class="t">За три години ви почуєте, як зараз працюють чужі компанії, поставите питання про свою і познайомитесь із власниками, які будують бізнес у Чехії.</p></div>
       <div class="rv">
         <dl>
-          <div><dt>Дата</dt><dd>29 листопада 2026</dd></div>
-          <div><dt>Місто</dt><dd>Прага</dd></div>
-          <div><dt>Тривалість</dt><dd>3 години</dd></div>
+          <div><dt>Дата</dt><dd>13 грудня 2026</dd></div>
+          <div><dt>Час</dt><dd>17:00–20:00</dd></div>
+          <div><dt>Місце</dt><dd>Прага, адресу надішлемо після оплати</dd></div>
+          <div><dt>Учасників</dt><dd>До 100</dd></div>
           <div><dt>Участь</dt><dd>1000 Kč</dd></div>
+          <div><dt>Від 3 людей</dt><dd>−10%</dd></div>
+          <div><dt>Від 5 людей</dt><dd>−15%</dd></div>
         </dl>
-        <p class="note">Кількість місць обмежена форматом заходу.</p>
+        <p class="note">Кава і фуршет входять у вартість.</p>
         <button class="btn btn-white" type="button" data-book>Забронювати місце <span class="arr">↗</span></button>
       </div>
     </div>
@@ -504,9 +688,9 @@ footer{padding:28px 0 110px;background:var(--blue);color:rgba(255,255,255,.85);f
 </section>
 </main>
 
-<footer><div class="wrap">Офлайн бізнес-семінар у Празі · 29 листопада 2026</div></footer>
+<footer><div class="wrap">© 2026</div></footer>
 
-<div class="dbar" id="dbar"><div class="dbar-in"><b>29.11</b><span>Офлайн бізнес-семінар у Празі</span><em>1000 Kč</em><button class="btn btn-blue" type="button" data-book>Забронювати місце <span class="arr">↗</span></button></div></div>
+<div class="dbar" id="dbar"><div class="dbar-in"><b>13.12</b><span>Прага</span><em>1000 Kč</em><button class="btn btn-blue" type="button" data-book>Забронювати місце <span class="arr">↗</span></button></div></div>
 
 <div class="bar" id="bar"><button class="btn btn-blue" type="button" data-book>Забронювати місце · 1000 Kč <span class="arr">↗</span></button></div>
 
@@ -514,9 +698,16 @@ footer{padding:28px 0 110px;background:var(--blue);color:rgba(255,255,255,.85);f
   <div class="qz-p">
     <button type="button" class="qz-x" id="qz-x" aria-label="Закрити">×</button>
     <h3 id="qz-t">Скільки місць бронюєте?</h3>
-    <p class="hint">Можна прийти з партнером або командою.</p>
+    <p class="hint">Приходьте з партнером або командою: від 3 місць діє знижка.</p>
     <div class="cnt"><button type="button" id="qz-m" aria-label="Менше">−</button><output id="qz-n" aria-live="polite">1<small>місце</small></output><button type="button" id="qz-pl" aria-label="Більше">+</button></div>
-    <div class="sum"><span>До оплати</span><b id="qz-s">1000 Kč</b></div>
+    <ol class="tiers" id="qz-tiers">
+      <li data-min="1"><span>1–2 місця</span><b>1000 Kč</b></li>
+      <li data-min="3"><span>3–4 місця <i>−10%</i></span><b>900 Kč</b></li>
+      <li data-min="5"><span>5+ місць <i>−15%</i></span><b>850 Kč</b></li>
+    </ol>
+    <p class="nudge" id="qz-nudge" aria-live="polite"></p>
+    <div class="sum"><span>До оплати</span><b><s id="qz-old"></s><span id="qz-s">1000 Kč</span></b></div>
+    <p class="save" id="qz-save" aria-live="polite"></p>
     <button type="button" class="btn btn-blue" id="qz-go">Перейти до оплати <span class="arr">↗</span></button>
     <p class="pay" id="qz-pay">Оплата карткою на захищеній сторінці Stripe.</p>
   </div>
@@ -527,6 +718,12 @@ footer{padding:28px 0 110px;background:var(--blue);color:rgba(255,255,255,.85);f
   /* Посилання на оплату Stripe. Якщо є окреме посилання під кожну кількість місць, впишіть їх за номерами, інакше достатньо default. */
   var STRIPE={'default':''};
   var PRICE=1000,MAX=10;
+  /* знижки: від скількох місць і скільки відсотків */
+  var TIERS=[{min:5,off:15},{min:3,off:10}];
+  function off(k){for(var i=0;i<TIERS.length;i++){if(k>=TIERS[i].min)return TIERS[i].off;}return 0;}
+  function unit(k){return Math.round(PRICE*(100-off(k))/100);}
+  function total(k){return k*unit(k);}
+  function nextTier(k){var t=null;TIERS.forEach(function(x){if(x.min>k&&(!t||x.min<t.min))t=x;});return t;}
   var d=document.documentElement;d.classList.add('js');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -594,7 +791,13 @@ footer{padding:28px 0 110px;background:var(--blue);color:rgba(255,255,255,.85);f
   function link(){return STRIPE[n]||STRIPE['default']||'';}
   function draw(){
     out.firstChild.nodeValue=n;out.querySelector('small').textContent=word(n);
-    sum.textContent=fmt(n*PRICE)+' Kč';bm.disabled=n<=1;bp.disabled=n>=MAX;
+    var o=off(n),full=n*PRICE,tot=total(n);
+    sum.textContent=fmt(tot)+' Kč';bm.disabled=n<=1;bp.disabled=n>=MAX;
+    document.getElementById('qz-old').textContent=o?fmt(full)+' Kč':'';
+    document.getElementById('qz-save').textContent=o?'Економія '+fmt(full-tot)+' Kč':'';
+    var nt=nextTier(n),nu=document.getElementById('qz-nudge');
+    if(nt){var d=nt.min-n;nu.textContent='Додайте ще '+d+' '+word(d)+', і знижка буде '+nt.off+'%';}else{nu.textContent='Діє максимальна знижка '+o+'%';}
+    [].forEach.call(document.querySelectorAll('#qz-tiers li'),function(li,i,all){var m=+li.getAttribute('data-min'),nx=all[i+1]?+all[i+1].getAttribute('data-min'):1e9;li.classList.toggle('on',n>=m&&n<nx);});
     if(!link()){pay.textContent='Посилання на оплату ще не підключене.';}
     else{pay.textContent=STRIPE[n]?'Оплата карткою на захищеній сторінці Stripe.':'На сторінці оплати Stripe вкажіть ту саму кількість місць.';}
   }
@@ -608,7 +811,7 @@ footer{padding:28px 0 110px;background:var(--blue);color:rgba(255,255,255,.85);f
   bp.addEventListener('click',function(){if(n<MAX){n++;draw();}});
   go.addEventListener('click',function(){
     var u=link();if(!u){pay.textContent='Посилання на оплату ще не підключене.';return;}
-    try{window.dispatchEvent(new CustomEvent('book_checkout',{detail:{seats:n,total:n*PRICE}}));}catch(e){}
+    try{window.dispatchEvent(new CustomEvent('book_checkout',{detail:{seats:n,total:total(n)}}));}catch(e){}
     var sep=u.indexOf('?')<0?'?':'&';window.open(u+sep+'client_reference_id=seats_'+n,'_blank','noopener');
   });
 })();
