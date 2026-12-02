@@ -581,6 +581,43 @@ footer{padding:28px 0 110px;background:var(--blue);color:rgba(255,255,255,.85);f
   .kz li,.stats span,.qz .pay,footer{font-size:16px}
   .ol-tx .ol-topic{font-size:18px}
 }
+
+/* ================= v10: вікно бронювання ================= */
+.qz-p{max-height:calc(100svh - 12px);overflow-y:auto;overscroll-behavior:contain;padding-top:10px}
+.qz-grab{display:block;width:40px;height:5px;border-radius:9px;background:rgba(0,0,0,.14);margin:0 auto 16px}
+.qz-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.qz .qz-head h3{padding-right:0;font-size:22px;line-height:1.2}
+.qz .qz-x{position:static;flex:none;width:38px;height:38px;margin-top:-4px;font-size:21px}
+.qz .hint{margin-top:6px;font-size:15px;line-height:1.45;color:var(--ink-dim)}
+.qz .cnt{margin-top:18px;grid-template-columns:56px minmax(0,1fr) 56px;padding:6px}
+.qz .cnt button{width:56px;height:56px;font-size:26px}
+.qz .cnt output{font-size:34px}
+.qz .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.qz .tiers button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:13px 12px 12px;border-radius:16px;border:1.5px solid rgba(0,0,0,.1);background:var(--white);font:inherit;color:var(--ink-dim);text-align:left;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.qz .tiers span{font-size:14px;line-height:1.2;white-space:nowrap}
+.qz .tiers b{font-family:var(--display);font-weight:600;font-size:16px;line-height:1.1;color:var(--black);white-space:nowrap}
+.qz .tiers i{position:absolute;top:-10px;right:8px;padding:2px 8px;border-radius:99px;background:#0a8a3a;color:var(--white);font-style:normal;font-weight:600;font-size:14px;line-height:1.35}
+.qz .tiers button.on{border-color:var(--blue);background:rgba(20,71,255,.06);color:var(--blue)}
+.qz .tiers button.on b{color:var(--blue)}
+.qz .tiers button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.qz .nudge{min-height:1.35em;margin-top:12px;text-align:center;font-size:14px;font-weight:600;color:var(--blue)}
+.qz .bill{margin-top:12px;padding:12px 16px;border-radius:18px;background:var(--soft)}
+.qz .bill div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 0}
+.qz .bill div[hidden]{display:none}
+.qz .bill dt{font-size:15px;color:var(--ink-dim)}
+.qz .bill dd{font-size:15px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qz .bill .disc dt,.qz .bill .disc dd{color:#0a8a3a}
+.qz .bill .tot{margin-top:6px;padding-top:12px;border-top:1.5px solid rgba(0,0,0,.1)}
+.qz .bill .tot dt{font-size:16px;font-weight:600;color:var(--black)}
+.qz .bill .tot dd{font-family:var(--display);font-size:24px;line-height:1}
+.qz .btn{margin-top:16px}
+.qz .pay{margin-top:10px;font-size:14px;line-height:1.4}
+@media(hover:hover){.qz .tiers button:not(.on):hover{border-color:rgba(0,0,0,.3);color:var(--black)}}
+@media(min-width:900px){
+  .qz-grab{display:none}
+  .qz-p{padding-top:30px}
+  .qz .qz-head h3{font-size:24px}
+}
 </style>
 </head>
 <body>
@@ -738,18 +775,21 @@ footer{padding:28px 0 110px;background:var(--blue);color:rgba(255,255,255,.85);f
 
 <div class="qz" id="qz" hidden role="dialog" aria-modal="true" aria-labelledby="qz-t">
   <div class="qz-p">
-    <button type="button" class="qz-x" id="qz-x" aria-label="Закрити">×</button>
-    <h3 id="qz-t">Скільки місць бронюєте?</h3>
+    <i class="qz-grab" aria-hidden="true"></i>
+    <div class="qz-head"><h3 id="qz-t">Скільки місць бронюєте?</h3><button type="button" class="qz-x" id="qz-x" aria-label="Закрити">×</button></div>
     <p class="hint">Приходьте з партнером або командою: від 3 місць діє знижка.</p>
     <div class="cnt"><button type="button" id="qz-m" aria-label="Менше">−</button><output id="qz-n" aria-live="polite">1<small>місце</small></output><button type="button" id="qz-pl" aria-label="Більше">+</button></div>
-    <ol class="tiers" id="qz-tiers">
-      <li data-min="1"><span>1–2 місця</span><b>1000 Kč</b></li>
-      <li data-min="3"><span>3–4 місця <i>−10%</i></span><b>900 Kč</b></li>
-      <li data-min="5"><span>5+ місць <i>−15%</i></span><b>850 Kč</b></li>
-    </ol>
+    <div class="tiers" id="qz-tiers" role="group" aria-label="Ціна за місце залежно від кількості">
+      <button type="button" data-min="1"><span>1–2 місця</span><b>1000 Kč</b></button>
+      <button type="button" data-min="3"><span>3–4 місця</span><b>900 Kč</b><i>−10%</i></button>
+      <button type="button" data-min="5"><span>5+ місць</span><b>850 Kč</b><i>−15%</i></button>
+    </div>
     <p class="nudge" id="qz-nudge" aria-live="polite"></p>
-    <div class="sum"><span>До оплати</span><b><s id="qz-old"></s><span id="qz-s">1000 Kč</span></b></div>
-    <p class="save" id="qz-save" aria-live="polite"></p>
+    <dl class="bill">
+      <div><dt id="qz-line">1 місце × 1000 Kč</dt><dd id="qz-full">1 000 Kč</dd></div>
+      <div class="disc" id="qz-disc-row" hidden><dt id="qz-disc-l">Знижка</dt><dd id="qz-disc"></dd></div>
+      <div class="tot"><dt>До оплати</dt><dd id="qz-s">1 000 Kč</dd></div>
+    </dl>
     <button type="button" class="btn btn-blue" id="qz-go">Перейти до оплати <span class="arr">↗</span></button>
     <p class="pay" id="qz-pay">Оплата карткою на захищеній сторінці Stripe.</p>
   </div>
@@ -848,11 +888,13 @@ footer{padding:28px 0 110px;background:var(--blue);color:rgba(255,255,255,.85);f
     out.firstChild.nodeValue=n;out.querySelector('small').textContent=word(n);
     var o=off(n),full=n*PRICE,tot=total(n);
     sum.textContent=fmt(tot)+' Kč';bm.disabled=n<=1;bp.disabled=n>=MAX;
-    document.getElementById('qz-old').textContent=o?fmt(full)+' Kč':'';
-    document.getElementById('qz-save').textContent=o?'Економія '+fmt(full-tot)+' Kč':'';
+    document.getElementById('qz-line').textContent=n+' '+word(n)+' × '+fmt(PRICE)+' Kč';
+    document.getElementById('qz-full').textContent=fmt(full)+' Kč';
+    var dr=document.getElementById('qz-disc-row');dr.hidden=!o;
+    if(o){document.getElementById('qz-disc-l').textContent='Знижка '+o+'%';document.getElementById('qz-disc').textContent='−'+fmt(full-tot)+' Kč';}
     var nt=nextTier(n),nu=document.getElementById('qz-nudge');
-    if(nt){var d=nt.min-n;nu.textContent='Додайте ще '+d+' '+word(d)+', і знижка буде '+nt.off+'%';}else{nu.textContent='Діє максимальна знижка '+o+'%';}
-    [].forEach.call(document.querySelectorAll('#qz-tiers li'),function(li,i,all){var m=+li.getAttribute('data-min'),nx=all[i+1]?+all[i+1].getAttribute('data-min'):1e9;li.classList.toggle('on',n>=m&&n<nx);});
+    if(nt){var dd=nt.min-n;nu.textContent='Додайте ще '+dd+' '+word(dd)+', і знижка буде '+nt.off+'%';}else{nu.textContent='Діє максимальна знижка '+o+'%';}
+    [].forEach.call(document.querySelectorAll('#qz-tiers button'),function(b,i,all){var m=+b.getAttribute('data-min'),nx=all[i+1]?+all[i+1].getAttribute('data-min'):1e9,on=n>=m&&n<nx;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
     if(!link()){pay.textContent='Посилання на оплату ще не підключене.';}
     else{pay.textContent=STRIPE[n]?'Оплата карткою на захищеній сторінці Stripe.':'На сторінці оплати Stripe вкажіть ту саму кількість місць.';}
   }
@@ -864,6 +906,7 @@ footer{padding:28px 0 110px;background:var(--blue);color:rgba(255,255,255,.85);f
   addEventListener('keydown',function(e){if(e.key==='Escape'&&!qz.hidden)closeQ();});
   bm.addEventListener('click',function(){if(n>1){n--;draw();}});
   bp.addEventListener('click',function(){if(n<MAX){n++;draw();}});
+  [].forEach.call(document.querySelectorAll('#qz-tiers button'),function(b){b.addEventListener('click',function(){var m=+b.getAttribute('data-min');n=Math.min(MAX,Math.max(1,m));draw();});});
   go.addEventListener('click',function(){
     var u=link();if(!u){pay.textContent='Посилання на оплату ще не підключене.';return;}
     try{window.dispatchEvent(new CustomEvent('book_checkout',{detail:{seats:n,total:total(n)}}));}catch(e){}
