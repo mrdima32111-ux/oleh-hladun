@@ -544,7 +544,7 @@ footer{padding:28px 0 110px;background:var(--blue);color:rgba(255,255,255,.85);f
 <body>
 
 <header class="hero">
-  <div class="hv"><video id="hv" muted loop playsinline autoplay preload="auto" poster="img/ev-hero.jpg" src="img/ev-v-hero.mp4" aria-label="Учасники минулого семінару разом"></video></div>
+  <div class="hv"><video id="hv" muted loop playsinline webkit-playsinline autoplay preload="auto" disablepictureinpicture poster="img/ev-hero.jpg" src="img/ev-v-hero.mp4" aria-label="Учасники минулого семінару разом"></video></div>
   <div class="hero-in wrap">
     <div class="date fit" aria-hidden="true">13.12</div>
     <h1><span class="fit">Офлайн</span><span class="fit">бізнес-семінар</span></h1>
@@ -776,8 +776,15 @@ footer{padding:28px 0 110px;background:var(--blue);color:rgba(255,255,255,.85);f
   }
   fitAll();addEventListener('resize',fitAll);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
   var hv=document.getElementById('hv');
-  function kick(){if(hv&&hv.paused){hv.muted=true;var p=hv.play();if(p&&p.catch)p.catch(function(){});}}
-  kick();addEventListener('touchstart',kick,{passive:true,once:true});addEventListener('scroll',kick,{passive:true,once:true});
+  /* відео першого екрана: запускаємо при першій можливості і повторюємо, доки не заграє (iPhone, Instagram) */
+  function kick(){if(!hv||!hv.paused)return;hv.muted=true;hv.defaultMuted=true;hv.setAttribute('muted','');var p=hv.play();if(p&&p.catch)p.catch(function(){});}
+  if(hv){
+    kick();
+    ['loadedmetadata','loadeddata','canplay'].forEach(function(ev){hv.addEventListener(ev,kick);});
+    addEventListener('pageshow',kick);
+    document.addEventListener('visibilitychange',function(){if(!document.hidden)kick();});
+    ['touchstart','touchend','click','scroll'].forEach(function(ev){addEventListener(ev,kick,{passive:true});});
+  }
 
   /* нижня кнопка */
   var bbar=document.getElementById('bar'),hero=document.querySelector('.hero'),book=document.getElementById('book');
